@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences and favorite tools.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "favorites": { "type": "array", "items": { "type": "string" } },
+        "language": { "type": "string", "enum": ["en", "ur"] }
+      },
+      "required": ["uid", "email", "displayName"]
+    },
+    "Prompt": {
+      "title": "AI Prompt",
+      "description": "User-generated or saved prompts from the Prompt Lab.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "usageCount": { "type": "number", "description": "Number of times this prompt has been copied or used" }
+      },
+      "required": ["id", "content", "authorId", "usageCount"]
+    },
+    "Stats": {
+      "title": "Global Stats",
+      "description": "Global statistics for the application.",
+      "type": "object",
+      "properties": {
+        "totalUsage": { "type": "number" },
+        "visitorCount": { "type": "number", "description": "Total number of unique visits" }
+      },
+      "required": ["totalUsage", "visitorCount"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/prompts/{promptId}": {
+      "schema": "Prompt",
+      "description": "Public or private AI prompts."
+    },
+    "/stats/global": {
+      "schema": "Stats",
+      "description": "Global usage statistics."
+    }
+  }
+}

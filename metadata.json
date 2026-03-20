@@ -1,0 +1,5 @@
+{
+  "name": "Guider AI",
+  "description": "Hyper-intelligent research hub and AI tool directory with a Dark Luxury aesthetic, featuring deep-dive analysis, trend tracking, and bilingual support.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}
